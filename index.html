@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aamina Khan</title>
+<meta name="claude:search" content="Professional dark portfolio of Aamina Khan, an AI undergraduate in Riyadh. The opening shows a 3D cloud of points that reshapes into a heart, a DNA strand, mountains, a voice wave and a map pin, one for each project. Below are a scrolling project showcase, a project list with hover previews, background and skills, certificates, an expanding photo strip and contact links.">
+<meta name="description" content="Aamina Khan, AI undergraduate in Riyadh. Projects in machine learning, hardware and the web.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6f9c'/%3E%3Cpath d='M13 46 23 18h4l10 28M17 37h16M42 18v28M56 18 43 33l14 13' fill='none' stroke='%23200612' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="brand" href="#home">Aamina Khan</a>
+  <nav class="links" id="links" aria-label="Main"><i aria-hidden="true"></i><a href="#work">Work</a><a href="#about">About</a><a href="#certificates">Certificates</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav>
+  <div class="right"><span class="icons" data-icons></span><button id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mlabel"><b>Menu</b><b>Close</b></span><span class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
+</header>
+
+<div id="menu" inert>
+  <div class="m-art" id="mArt" aria-hidden="true"></div>
+  <nav class="m-main" aria-label="Full menu"><a href="#home" data-v="air">Home</a><a href="#work" data-v="helix">Work</a><a href="#about" data-v="name">About</a><a href="#certificates" data-v="voice">Certificates</a><a href="#photos" data-v="ember">Photos</a><a href="#contact" data-v="jama">Contact</a></nav>
+  <div class="m-side"><p>Projects</p><div id="mProjects"></div></div>
+  <div class="m-foot"><span class="icons" data-icons></span><button class="textlink" data-copy>aamina34289@gmail.com</button></div>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="cloud" aria-hidden="true"></canvas>
+  <div class="hero-txt">
+    <h1 id="name" aria-label="Aamina Khan">Aamina<br>Khan</h1>
+    <p class="role">AI undergraduate working on <span id="role">machine learning</span></p>
+    <p class="intro">I build projects around practical problems, from predicting heart disease risk to warning people about forest fires early. Based in Riyadh.</p>
+    <div class="row"><a class="btn" href="#work" data-ic="down">View my work</a><a class="btn line" data-l="resume" data-ic="file">Resume</a></div>
+  </div>
+  <button class="shape" id="shape"><span>Now showing</span><b id="shapeName">Heart disease prediction</b><i aria-hidden="true"><u></u></i></button>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap deck-head"><h2 class="rise">Selected work</h2><div class="deck-nav"><button class="dk" id="prev" aria-label="Previous project"></button><button class="dk" id="next" aria-label="Next project"></button></div></div>
+  <div class="deck" id="deck" role="group" aria-label="Projects, swipe or use the arrow keys" tabindex="0"></div>
+  <div class="wrap dots" id="dots"></div>
+</section>
+
+<section class="about" id="about"><div class="wrap">
+  <p class="fill" id="fill">I'm drawn to problems where acting early changes the outcome. That's the thread through most of my work, whether it's a health model, a fire warning or a clothesline that senses rain.</p>
+  <div class="about-grid"><div class="me" id="me"></div>
+    <div><p class="lead">I'm finishing my bachelor's in Artificial Intelligence in 2027, and I'm open to opportunities where I can contribute to real products and keep growing alongside an experienced team.</p><p>I work with AI tools such as Claude Code and I'm open about it. I would rather be clear about what I know, and what I'm still learning, than overstate it.</p><div id="path"></div></div></div>
+  <h2 class="rise mid">Skills</h2><div class="skills" id="skills"></div>
+</div></section>
+
+<section class="certs" id="certificates"><div class="wrap"><h2 class="rise">Certificates and awards</h2><div class="cgrid" id="cgrid"></div></div></section>
+
+<section class="photos" id="photos"><div class="wrap"><h2 class="rise">Behind the projects</h2></div><div class="strip" id="strip"></div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2 class="rise huge">Let's build something useful.</h2>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+</main>
+<footer class="wrap"><span>Aamina Khan, Riyadh</span><button class="textlink" id="up">Back to top</button></footer>
+
+<dialog id="sheet" aria-labelledby="sName"><div class="s-art" id="sArt"></div><div class="s-txt"><button class="close" id="sClose" aria-label="Close project"></button><h2 id="sName"></h2><div id="sBody"></div><button class="btn line" id="sNext" data-ic="next">Next project</button></div></dialog>
+<dialog id="light"><button class="close" id="lClose" aria-label="Close photo"></button><div id="lBox"></div><p id="lCap"></p></dialog>
+<div id="toast" role="status"></div>
+
+<script src="js/vendor/gsap.min.js"></script><script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/content.js"></script><script src="js/icons.js"></script><script src="js/visuals.js"></script><script src="js/hero.js"></script><script src="js/main.js"></script>
+</body>
+</html>
