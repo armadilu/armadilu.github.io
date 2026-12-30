@@ -1,6 +1,6 @@
 /* The point cloud on the first screen. It reshapes itself for each project and moves away from the cursor. */
 const CLOUD = (() => {
-  const cv = document.getElementById('cloud'), gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false }); if (!gl) { cv.remove(); return null; }
+  const cv = document.getElementById('cloud'), gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true }); if (!gl) { cv.remove(); return null; }
   const small = innerWidth < 801, N = small ? 3600 : 7000, T = Math.PI * 2, { sin, cos, sqrt, random: rd, abs, PI } = Math;
   const make = f => { const a = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const p = f(i, i / N); a[i * 3] = p[0]; a[i * 3 + 1] = p[1]; a[i * 3 + 2] = p[2]; } return a; };
   const shapes = {
@@ -17,9 +17,9 @@ const CLOUD = (() => {
   const fs = `precision mediump float;varying float v,g;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 c=mix(vec3(.55,.5,.86),vec3(1.,.44,.62),smoothstep(.15,.75,g));c=mix(c,vec3(1.,.93,.96),step(.8,g)*.85);gl_FragColor=vec4(c,(.34+v*.8)*smoothstep(.5,.2,d));}`;
   const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); return x; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { cv.remove(); return null; } gl.useProgram(p); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
   const buf = (n, size, d) => { const b = gl.createBuffer(), l = gl.getAttribLocation(p, n), set = x => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, x, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); }; gl.enableVertexAttribArray(l); set(d); return set; };
-  let cur = 'heart-disease', late = 0, live = N; const A = buf('a', 3, shapes[cur]), B = buf('b', 3, shapes[cur]); buf('s', 1, new Float32Array(N).map(() => rd()));
+  let cur = 'heart-disease', live = N; const A = buf('a', 3, shapes[cur]), B = buf('b', 3, shapes[cur]); buf('s', 1, new Float32Array(N).map(() => rd()));
   const U = {}; ['m', 't', 'ar', 'ry', 'dp', 'sm', 'c', 'o'].forEach(k => U[k] = gl.getUniformLocation(p, k)); const st = { m: 1, x: 9, y: 9, tx: 9, ty: 9, r: 0 };
   let W = 1, H = 1; const size = () => { const d = Math.min(1.25, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(U.dp, d * (small ? .95 : 1.05)); const narrow = W < 801; gl.uniform1f(U.ar, W / H); gl.uniform1f(U.sm, narrow ? .62 * Math.min(1, W / H * 1.7) : Math.min(1.12, W / H * .72)); gl.uniform2f(U.o, narrow ? .12 : .4, narrow ? .56 : .08); }; size(); addEventListener('resize', size);
   addEventListener('pointermove', e => { st.tx = e.clientX / W * 2 - 1; st.ty = 1 - (e.clientY + scrollY) / H * 2; });
-  return { cv, keys: Object.keys(shapes), st, to(k) { A(shapes[cur]); B(shapes[k]); cur = k; st.m = 0; }, draw(t, dt = 0) { if (dt > 34 && ++late === 50) live = N >> 1; st.x += (st.tx - st.x) * .12; st.y += (st.ty - st.y) * .12; st.r += ((st.tx > 5 ? 0 : st.tx * .5) - st.r) * .05; gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.m, st.m); gl.uniform1f(U.t, t); gl.uniform1f(U.ry, sin(t * .32) * .75 + st.r); gl.uniform2f(U.c, st.x, st.y); gl.drawArrays(gl.POINTS, 0, live); } };
+  return { cv, keys: Object.keys(shapes), st, to(k) { A(shapes[cur]); B(shapes[k]); cur = k; st.m = 0; }, draw(t) { st.x += (st.tx - st.x) * .12; st.y += (st.ty - st.y) * .12; st.r += ((st.tx > 5 ? 0 : st.tx * .5) - st.r) * .05; gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.m, st.m); gl.uniform1f(U.t, t); gl.uniform1f(U.ry, sin(t * .32) * .75 + st.r); gl.uniform2f(U.c, st.x, st.y); gl.drawArrays(gl.POINTS, 0, live); } };
 })();
