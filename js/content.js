@@ -4,8 +4,6 @@
    e.g.  photo: "photos/clozy.jpg"
          Two or more swipe:  photos: ["photos/a.jpg", "photos/a-2.jpg"]
          Short .mp4 clips work too. Add  fit: true  to stop cropping.
-   Background behind the project cards: save one picture as
-         photos/background.gif   (.jpg and .png work too).
    Links:  paste them between the quotes. "" hides the button.
    ================================================================ */
 const SITE = {
@@ -14,6 +12,8 @@ const SITE = {
   linkedin: "https://www.linkedin.com/in/aamina-khan-2555173b3/",
   resume: "resume.pdf",  // replace this file when your resume changes
   me: "photos/me.jpg",                // a photo of you for the About section
+
+  scene: "photos/scene.mp4",  // the moving street between the projects and About. "" removes it
 
   // Each project is one swipeable card. Add a photo to replace its moving artwork.
   projects: [
